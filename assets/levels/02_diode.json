@@ -1,0 +1,82 @@
+{
+  "id": "02_diode",
+  "name": "Dioda bez dymu",
+  "description": "Zapal diodę LED na co najmniej połowę jasności przez 3 s — i nie spal jej. Zasilacz daje 12 V. Pamiętaj: dioda przewodzi tylko od anody (A, dłuższa nóżka) do katody (K, ścięty brzeg obudowy).",
+  "ambient_c": 20.0,
+  "bounds": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "half": [
+      0.0479,
+      0.0403
+    ]
+  },
+  "terrain": [],
+  "fixed_parts": [
+    {
+      "id": 1,
+      "type": "supply_12v_dc",
+      "pos": [
+        -0.02667,
+        0.00381
+      ],
+      "rotation": 3
+    },
+    {
+      "id": 2,
+      "type": "led",
+      "pos": [
+        0.01397,
+        0.00127
+      ],
+      "rotation": 0
+    }
+  ],
+  "inventory": {
+    "resistor": 3,
+    "npn_bc547": 1,
+    "zener_5v1": 1,
+    "regulator_7805": 1,
+    "jumper": 1
+  },
+  "wire_budget_m": 0.0,
+  "goal": {
+    "body_part_id": 0,
+    "zone": {
+      "center": [
+        0.01397,
+        0.00127
+      ],
+      "half": [
+        0.01,
+        0.01
+      ]
+    },
+    "hold_s": 3.0,
+    "lights": [
+      {
+        "part_id": 2,
+        "min_light": 0.5
+      }
+    ],
+    "no_damage": true
+  },
+  "time_limit_s": 10.0,
+  "medals": {
+    "time_s": 3.5,
+    "energy_j": 0.7,
+    "cost_zl": 2.0
+  },
+  "board": {
+    "pitch_mm": 2.54,
+    "w": 22,
+    "h": 16
+  },
+  "hints": [
+    "Dioda LED prawie nie stawia oporu: wprost z 12 V popłynie przez nią za duży prąd i spłonie. Pełną jasność daje ok. 20 mA.",
+    "Coś musi ustalić prąd diody na ok. 20 mA: opór, który przejmie nadmiar napięcia, tranzystor, który przepuści stały prąd, albo stabilizator, który da niższe, pewne napięcie.",
+    "Rezystor w szeregu: R = (12 V − 2 V) / 0,02 A = 500 Ω, czyli np. 560 Ω. Źródło prądu: Zener 5,1 V trzyma bazę BC547, a rezystor 220 Ω w emiterze daje (5,1 − 0,65) V / 220 Ω ≈ 20 mA. Stabilizator 7805 daje 5 V, więc przed diodą wystarczy (5 − 2) V / 0,02 A = 150 Ω."
+  ]
+}

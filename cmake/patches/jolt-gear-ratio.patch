@@ -1,0 +1,19 @@
+diff --git a/Jolt/Physics/Constraints/ConstraintPart/GearConstraintPart.h b/Jolt/Physics/Constraints/ConstraintPart/GearConstraintPart.h
+index 6e277a6..094be39 100644
+--- a/Jolt/Physics/Constraints/ConstraintPart/GearConstraintPart.h
++++ b/Jolt/Physics/Constraints/ConstraintPart/GearConstraintPart.h
+@@ -74,11 +74,11 @@ public:
+ 		// Calculate: I1^-1 a
+ 		mInvI1_A = inBody1.GetMotionProperties()->MultiplyWorldSpaceInverseInertiaByVector(inBody1.GetRotation(), inWorldSpaceHingeAxis1);
+ 
+-		// Calculate: I2^-1 b
+-		mInvI2_B = inBody2.GetMotionProperties()->MultiplyWorldSpaceInverseInertiaByVector(inBody2.GetRotation(), inWorldSpaceHingeAxis2);
++		// Calculate: r I2^-1 b (Jacobian for body 2 is r b, so its impulse must be scaled by r)
++		mInvI2_B = inRatio * inBody2.GetMotionProperties()->MultiplyWorldSpaceInverseInertiaByVector(inBody2.GetRotation(), inWorldSpaceHingeAxis2);
+ 
+ 		// K^-1 = 1 / (J M^-1 J^T) = 1 / (a^T I1^-1 a + r^2 * b^T I2^-1 b)
+-		float inv_effective_mass = (inWorldSpaceHingeAxis1.Dot(mInvI1_A) + inWorldSpaceHingeAxis2.Dot(mInvI2_B) * Square(inRatio));
++		float inv_effective_mass = (inWorldSpaceHingeAxis1.Dot(mInvI1_A) + inWorldSpaceHingeAxis2.Dot(mInvI2_B) * inRatio);
+ 		if (inv_effective_mass == 0.0f)
+ 			Deactivate();
+ 		else

@@ -1,0 +1,76 @@
+{
+  "id": "05_generator",
+  "name": "Prądnica z górki",
+  "description": "Wózek bez akumulatora zjeżdża z rampy. Koło obraca wał motoreduktora, a silnik działa odwrotnie: jako prądnica. Siła elektromotoryczna rośnie z prędkością i zapala żarówkę. Prąd w uzwojeniu hamuje wał, więc wózek nie przyspiesza bez końca. Bilans energii pokazuje, że ubytek energii potencjalnej to energia kinetyczna, ciepło Joule’a w żarówce i przewodach oraz tarcie.",
+  "watch_for": "Żarówka świeci tym jaśniej, im szybciej jedzie wózek, a prąd prądnicy hamuje zjazd.",
+  "ambient_c": 20.0,
+  "bounds": {
+    "center": [
+      3.3454,
+      0.7948
+    ],
+    "half": [
+      3.3454,
+      0.7948
+    ]
+  },
+  "terrain": [
+    {
+      "center": [
+        2.635,
+        0.5209
+      ],
+      "half": [
+        2.5,
+        0.05
+      ],
+      "angle_deg": -12.0,
+      "material": "concrete"
+    },
+    {
+      "center": [
+        5.8407,
+        0.025
+      ],
+      "half": [
+        0.85,
+        0.025
+      ],
+      "angle_deg": 0.0,
+      "material": "concrete"
+    },
+    {
+      "center": [
+        6.6657,
+        0.5
+      ],
+      "half": [
+        0.025,
+        0.5
+      ],
+      "angle_deg": 0.0,
+      "material": "concrete"
+    }
+  ],
+  "fixed_parts": [],
+  "inventory": {},
+  "wire_budget_m": 0.0,
+  "goal": {
+    "body_part_id": 0,
+    "zone": {
+      "center": [
+        3.3454,
+        0.7948
+      ],
+      "half": [
+        0.1,
+        0.1
+      ]
+    },
+    "hold_s": 1.0
+  },
+  "time_limit_s": 600.0,
+  "sandbox": true,
+  "physics_substeps": 32,
+  "engine_preview": true
+}

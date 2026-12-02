@@ -1,0 +1,14 @@
+{
+  "id": "sandbox",
+  "name": "Sandbox: pusta przestrzeń",
+  "description": "Buduj, co chcesz: wszystkie części, bez limitów i bez celu. Łączysz je przewodami.",
+  "ambient_c": 20.0,
+  "bounds": { "center": [0.0, 0.0], "half": [0.36, 0.22] },
+  "terrain": [],
+  "fixed_parts": [],
+  "inventory": {},
+  "wire_budget_m": 0.0,
+  "sandbox": true,
+  "goal": { "body_part_id": 0, "zone": { "center": [0.0, 0.1], "half": [0.01, 0.01] }, "hold_s": 1.0 },
+  "time_limit_s": 600.0
+}

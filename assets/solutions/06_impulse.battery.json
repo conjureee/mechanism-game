@@ -1,0 +1,205 @@
+{
+  "level_id": "06_impulse",
+  "parts": [
+    {
+      "id": 100,
+      "type": "battery",
+      "pos": [
+        0.4,
+        -0.25
+      ],
+      "rotation": 0,
+      "params": {
+        "voltage": 12,
+        "capacity": 0.3
+      }
+    },
+    {
+      "id": 101,
+      "type": "relay",
+      "pos": [
+        0.15,
+        -0.12
+      ],
+      "rotation": 0
+    },
+    {
+      "id": 102,
+      "type": "resistor",
+      "pos": [
+        -0.2,
+        -0.05
+      ],
+      "rotation": 0,
+      "params": {
+        "resistance": 10.0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": 200,
+      "a": [
+        100,
+        0
+      ],
+      "b": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          0.35,
+          -0.21
+        ],
+        [
+          0.47,
+          -0.05
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 201,
+      "a": [
+        4,
+        0
+      ],
+      "b": [
+        101,
+        0
+      ],
+      "path": [
+        [
+          0.43,
+          -0.05
+        ],
+        [
+          0.11,
+          -0.15
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 202,
+      "a": [
+        101,
+        1
+      ],
+      "b": [
+        100,
+        1
+      ],
+      "path": [
+        [
+          0.13,
+          -0.15
+        ],
+        [
+          0.45,
+          -0.21
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 208,
+      "a": [
+        100,
+        1
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "path": [
+        [
+          0.45,
+          -0.21
+        ],
+        [
+          -0.38,
+          -0.03
+        ],
+        [
+          -0.38,
+          0.03
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 207,
+      "a": [
+        101,
+        3
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "path": [
+        [
+          0.17,
+          -0.15
+        ],
+        [
+          -0.42,
+          -0.03
+        ],
+        [
+          -0.42,
+          0.03
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 240,
+      "a": [
+        100,
+        0
+      ],
+      "b": [
+        102,
+        0
+      ],
+      "path": [
+        [
+          0.35,
+          -0.21
+        ],
+        [
+          -0.245,
+          -0.05
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 241,
+      "a": [
+        102,
+        1
+      ],
+      "b": [
+        101,
+        2
+      ],
+      "path": [
+        [
+          -0.155,
+          -0.05
+        ],
+        [
+          0.15,
+          -0.15
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    }
+  ],
+  "name": "Akumulator i przekaźnik",
+  "explanation": "Przycisk włącza przekaźnik, a jego styk podaje akumulator przez rezystor wprost na cewkę, bez kondensatorów. Impuls robi samo włączenie: prąd cewki narasta od zera i w pętlach radiów indukuje się napięcie. Opór rezystora ustawia, jak szybko i do jakiej wartości prąd narasta, czyli jak silny jest impuls."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sandbox_board",
+  "name": "Sandbox: płytka",
+  "description": "Buduj, co chcesz, na dużej płytce: wszystkie części, bez limitów i bez celu. Złącze zasilania jest po lewej.",
+  "ambient_c": 20.0,
+  "bounds": { "center": [0.0, 0.0], "half": [0.066, 0.046] },
+  "terrain": [],
+  "fixed_parts": [
+    { "id": 1, "type": "supply_12v_dc", "pos": [-0.0508, 0.0127], "rotation": 3 }
+  ],
+  "inventory": {},
+  "wire_budget_m": 0.0,
+  "sandbox": true,
+  "goal": { "body_part_id": 0, "zone": { "center": [0.0, 0.0], "half": [0.01, 0.01] }, "hold_s": 1.0 },
+  "time_limit_s": 600.0,
+  "board": { "pitch_mm": 2.54, "w": 41, "h": 31 }
+}

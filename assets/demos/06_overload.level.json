@@ -1,0 +1,69 @@
+{
+  "id": "06_overload",
+  "name": "Przeciążenie",
+  "description": "Rezystor 33 Ω o mocy znamionowej 0,25 W wpięty wprost w akumulator 12 V. Wydziela P = U²/R ≈ 4.4 W, kilkanaście razy więcej, niż może oddać do powietrza. Nagrzewa się, korpus czerwienieje, przy 150 °C zaczyna dymić, a przy 200 °C pali się i przerywa obwód. Potem przycisk włącza diodę LED bez rezystora: bez ograniczenia prądu dioda pali się w ułamku sekundy.",
+  "watch_for": "Kolor rezystora idzie w czerwień, potem dym i spalenie. Dioda bez rezystora nie świeci nawet chwili.",
+  "ambient_c": 20.0,
+  "bounds": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "half": [
+      0.22,
+      0.17
+    ]
+  },
+  "terrain": [],
+  "fixed_parts": [
+    {
+      "id": 1,
+      "type": "battery",
+      "pos": [
+        -0.0508,
+        0.00508
+      ],
+      "rotation": 3
+    },
+    {
+      "id": 2,
+      "type": "push_button",
+      "pos": [
+        -0.01016,
+        0.0
+      ],
+      "rotation": 0
+    }
+  ],
+  "inventory": {},
+  "wire_budget_m": 0.0,
+  "goal": {
+    "body_part_id": 0,
+    "zone": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "half": [
+        0.01,
+        0.01
+      ]
+    },
+    "hold_s": 1.0
+  },
+  "time_limit_s": 600.0,
+  "sandbox": true,
+  "board": {
+    "pitch_mm": 2.54,
+    "w": 41,
+    "h": 31
+  },
+  "button_presses": [
+    {
+      "part_id": 2,
+      "t_on": 11.0,
+      "t_off": 600.0
+    }
+  ],
+  "plot_part_id": 100
+}

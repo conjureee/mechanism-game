@@ -1,0 +1,105 @@
+{
+  "id": "08_converter",
+  "name": "Przetwornica",
+  "description": "Zapal żarówkę 24 V / 5 W, mając tylko zasilacz 12 V DC / 3 A. Żarówka ma świecić co najmniej na 0,8 jasności przez 5 s bez przerwy. Jeśli zasilacz stoi na limicie 3 A dłużej niż 0,25 s, wyłącza się — i to porażka. Nic nie może się spalić. Poziom sprawdzi też mocniejszą żarówkę 10 W.",
+  "ambient_c": 20.0,
+  "bounds": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "half": [
+      0.0683,
+      0.0479
+    ]
+  },
+  "terrain": [],
+  "fixed_parts": [
+    {
+      "id": 1,
+      "type": "supply_12v_dc",
+      "pos": [
+        -0.04699,
+        -0.00127
+      ],
+      "rotation": 1,
+      "params": {
+        "limit": 3.0
+      }
+    },
+    {
+      "id": 2,
+      "type": "lamp",
+      "pos": [
+        0.04191,
+        0.00127
+      ],
+      "rotation": 1,
+      "params": {
+        "power": 5,
+        "voltage": 24
+      }
+    }
+  ],
+  "inventory": {
+    "comparator_lm393": 1,
+    "opamp_lm358": 1,
+    "pmos_irf9540": 2,
+    "nmos_irlz44": 2,
+    "transformer": 1,
+    "bridge_rectifier": 1,
+    "resistor": 6,
+    "capacitor": 3,
+    "diode_1n4007": 4,
+    "zener_5v1": 3,
+    "jumper": 3
+  },
+  "wire_budget_m": 0.0,
+  "goal": {
+    "body_part_id": 0,
+    "zone": {
+      "center": [
+        0.04191,
+        0.00127
+      ],
+      "half": [
+        0.01,
+        0.01
+      ]
+    },
+    "hold_s": 5.0,
+    "lights": [
+      {
+        "part_id": 2,
+        "min_light": 0.8
+      }
+    ],
+    "no_damage": true
+  },
+  "time_limit_s": 10.0,
+  "medals": {
+    "time_s": 0.0,
+    "energy_j": 50.0,
+    "cost_zl": 65.0
+  },
+  "board": {
+    "pitch_mm": 2.54,
+    "w": 38,
+    "h": 22
+  },
+  "variants": [
+    {
+      "name": "żarówka 10 W",
+      "params": {
+        "2": {
+          "power": 10.0
+        }
+      }
+    }
+  ],
+  "hints": [
+    "12 V to za mało dla żarówki 24 V. Napięcie podniesie transformator, ale tylko wtedy, gdy prąd w jego uzwojeniu pierwotnym ciągle się zmienia — prąd stały z zasilacza przez niego nie przejdzie.",
+    "Zbuduj falownik: generator prostokąta ok. 50–100 Hz (komparator albo wzmacniacz z dodatnim sprzężeniem, kondensator ładowany przez rezystor) i mostek z czterech MOSFET-ów, który co pół okresu odwraca biegunowość uzwojenia. Zimna żarówka na starcie ciągnie dużo prądu — elektrolit 4700 µF na szynach zasilania pomaga przetrwać ten moment.",
+    "Np. LM393: dzielnik 10 kΩ / 10 kΩ na wejściu +, 10 kΩ z wyjścia na +, a z wyjścia przez 10 kΩ kondensator 1 µF na wejściu − (ok. 60 Hz). Wyjście steruje bramkami jednego ramienia (PMOS do +12 V, NMOS do masy), a środek tego ramienia — bramkami drugiego. Uzwojenie pierwotne między środkami ramion, przekładnia 1:2,5, na wtórnym mostek prostowniczy i żarówka."
+  ]
+}

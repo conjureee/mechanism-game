@@ -1,0 +1,14 @@
+# build
+/build/
+/out/
+/.vs/
+CMakeUserPresets.json
+*.user
+
+# wyniki uruchomień
+/screenshots/
+/runs/
+/*.png
+
+# robocze katalogi narzędzi
+/.superpowers/

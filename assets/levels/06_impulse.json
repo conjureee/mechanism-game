@@ -1,0 +1,160 @@
+{
+  "id": "06_impulse",
+  "name": "Impuls",
+  "description": "Spal bliskie radio, ale oszczędź dalekie. Oba stoją w osi cewki impulsowej: bliskie 30 cm od niej, dalekie 55 cm. Przycisk zwiera się w 2. sekundzie na pół sekundy, a jego styki znoszą 1 A. Poza bliskim radiem nic nie może się spalić. (Wejścia radiów są w grze bardzo delikatne — giną od 0,02 µJ; prawdziwe radio by to przetrwało.)",
+  "ambient_c": 20.0,
+  "bounds": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "half": [
+      0.6,
+      0.35
+    ]
+  },
+  "terrain": [],
+  "fixed_parts": [
+    {
+      "id": 1,
+      "type": "emp_coil",
+      "pos": [
+        -0.4,
+        0.15
+      ],
+      "rotation": 0,
+      "params": {
+        "inductance": 10,
+        "radius_cm": 10
+      }
+    },
+    {
+      "id": 2,
+      "type": "radio",
+      "pos": [
+        -0.1,
+        0.15
+      ],
+      "rotation": 0,
+      "params": {
+        "turns": 50,
+        "radius_cm": 10,
+        "e_kryt_uj": 0.02
+      }
+    },
+    {
+      "id": 3,
+      "type": "radio",
+      "pos": [
+        0.15,
+        0.15
+      ],
+      "rotation": 0,
+      "params": {
+        "turns": 50,
+        "radius_cm": 10,
+        "e_kryt_uj": 0.02
+      }
+    },
+    {
+      "id": 4,
+      "type": "push_button",
+      "pos": [
+        0.45,
+        -0.05
+      ],
+      "rotation": 0,
+      "params": {
+        "rating": 1
+      }
+    }
+  ],
+  "inventory": {
+    "battery": 1,
+    "cell_aa": 4,
+    "capacitor": 4,
+    "resistor": 3,
+    "relay": 1,
+    "contactor_12v": 1,
+    "diode_1n4007": 1
+  },
+  "param_limits": {
+    "battery.capacity": [
+      0.3,
+      0.3
+    ]
+  },
+  "wire_budget_m": 8.0,
+  "max_wire_section_mm2": 1.0,
+  "button_presses": [
+    {
+      "part_id": 4,
+      "t_on": 2.0,
+      "t_off": 2.5
+    }
+  ],
+  "goal": {
+    "body_part_id": 0,
+    "zone": {
+      "center": [
+        -0.1,
+        0.15
+      ],
+      "half": [
+        0.01,
+        0.01
+      ]
+    },
+    "hold_s": 0.0,
+    "lights": [],
+    "pulse": {
+      "burn": [
+        2
+      ],
+      "intact": [
+        3
+      ],
+      "after_s": 1.0
+    },
+    "no_damage": true
+  },
+  "time_limit_s": 4.0,
+  "medals": {
+    "time_s": 3.1,
+    "energy_j": 10.0,
+    "cost_zl": 90.0
+  },
+  "variants": [
+    {
+      "name": "bliskie radio dalej",
+      "params": {
+        "2": {
+          "shift": 0.03
+        }
+      }
+    },
+    {
+      "name": "dalekie radio bliżej",
+      "params": {
+        "3": {
+          "shift": -0.03
+        }
+      }
+    },
+    {
+      "name": "później i krócej",
+      "button_presses": [
+        {
+          "part_id": 4,
+          "t_on": 2.5,
+          "t_off": 2.7
+        }
+      ]
+    }
+  ],
+  "hints": [
+    "Zmieniający się prąd cewki indukuje napięcie w pętli radia, a pole cewki słabnie z odległością mniej więcej jak 1/r³ — dlatego da się trafić bliskie radio, a dalekie oszczędzić.",
+    "Siłę impulsu ustawiasz napięciem źródła U i oporem R obwodu: energia w pętli radia rośnie jak U²/R, a pojemność kondensatorów prawie nic nie zmienia. Za silny impuls spali oba radia, za słaby żadnego.",
+    "Np. akumulator 12 V ładuje przez 22 Ω kondensatory, a przycisk rozładowuje je przez 10 Ω w cewkę. Prąd większy niż 1 A przełącz przekaźnikiem (styki 10 A) sterowanym przyciskiem — wtedy wystarczy akumulator i rezystor, bez kondensatorów."
+  ]
+}

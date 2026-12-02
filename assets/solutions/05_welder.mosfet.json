@@ -1,0 +1,427 @@
+{
+  "level_id": "05_welder",
+  "parts": [
+    {
+      "id": 100,
+      "type": "battery",
+      "pos": [
+        -0.18,
+        -0.14
+      ],
+      "rotation": 0,
+      "params": {
+        "voltage": 12,
+        "capacity": 0.3
+      }
+    },
+    {
+      "id": 102,
+      "type": "resistor",
+      "pos": [
+        -0.14,
+        0.0
+      ],
+      "rotation": 0,
+      "params": {
+        "resistance": 10
+      }
+    },
+    {
+      "id": 103,
+      "type": "diode_1n4007",
+      "pos": [
+        0.2,
+        0.0
+      ],
+      "rotation": 0
+    },
+    {
+      "id": 104,
+      "type": "capacitor",
+      "pos": [
+        0.22,
+        -0.13
+      ],
+      "rotation": 0,
+      "params": {
+        "capacitance": 470
+      }
+    },
+    {
+      "id": 105,
+      "type": "contactor_12v",
+      "pos": [
+        -0.04,
+        -0.06
+      ],
+      "rotation": 0
+    },
+    {
+      "id": 106,
+      "type": "capacitor",
+      "pos": [
+        -0.24,
+        0.06
+      ],
+      "rotation": 0,
+      "params": {
+        "capacitance": 4700
+      }
+    },
+    {
+      "id": 107,
+      "type": "resistor",
+      "pos": [
+        0.06,
+        -0.15
+      ],
+      "rotation": 0,
+      "params": {
+        "resistance": 47.0
+      }
+    },
+    {
+      "id": 108,
+      "type": "nmos_irlz44",
+      "pos": [
+        0.06,
+        -0.08
+      ],
+      "rotation": 0
+    }
+  ],
+  "wires": [
+    {
+      "id": 202,
+      "a": [
+        100,
+        0
+      ],
+      "b": [
+        102,
+        0
+      ],
+      "path": [
+        [
+          -0.23,
+          -0.1
+        ],
+        [
+          -0.185,
+          0.0
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 203,
+      "a": [
+        102,
+        1
+      ],
+      "b": [
+        106,
+        0
+      ],
+      "path": [
+        [
+          -0.095,
+          0.0
+        ],
+        [
+          -0.252,
+          0.02
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 213,
+      "a": [
+        106,
+        1
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "path": [
+        [
+          -0.228,
+          0.02
+        ],
+        [
+          -0.09,
+          0.05
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 204,
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        103,
+        0
+      ],
+      "path": [
+        [
+          -0.09,
+          0.05
+        ],
+        [
+          0.165,
+          0.0
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 206,
+      "a": [
+        103,
+        1
+      ],
+      "b": [
+        104,
+        0
+      ],
+      "path": [
+        [
+          0.235,
+          0.0
+        ],
+        [
+          0.208,
+          -0.17
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 208,
+      "a": [
+        104,
+        1
+      ],
+      "b": [
+        100,
+        1
+      ],
+      "path": [
+        [
+          0.232,
+          -0.17
+        ],
+        [
+          -0.13,
+          -0.1
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 209,
+      "a": [
+        1,
+        1
+      ],
+      "b": [
+        100,
+        1
+      ],
+      "path": [
+        [
+          0.09,
+          0.05
+        ],
+        [
+          -0.13,
+          -0.1
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 211,
+      "a": [
+        100,
+        0
+      ],
+      "b": [
+        105,
+        2
+      ],
+      "path": [
+        [
+          -0.23,
+          -0.1
+        ],
+        [
+          -0.03,
+          -0.095
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 212,
+      "a": [
+        105,
+        3
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "path": [
+        [
+          -0.01,
+          -0.095
+        ],
+        [
+          -0.09,
+          0.05
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 250,
+      "a": [
+        100,
+        0
+      ],
+      "b": [
+        105,
+        0
+      ],
+      "path": [
+        [
+          -0.23,
+          -0.1
+        ],
+        [
+          -0.07,
+          -0.095
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 251,
+      "a": [
+        105,
+        1
+      ],
+      "b": [
+        108,
+        1
+      ],
+      "path": [
+        [
+          -0.05,
+          -0.095
+        ],
+        [
+          0.06,
+          -0.12
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 252,
+      "a": [
+        108,
+        2
+      ],
+      "b": [
+        100,
+        1
+      ],
+      "path": [
+        [
+          0.075,
+          -0.12
+        ],
+        [
+          -0.13,
+          -0.1
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 253,
+      "a": [
+        103,
+        1
+      ],
+      "b": [
+        108,
+        0
+      ],
+      "path": [
+        [
+          0.235,
+          0.0
+        ],
+        [
+          0.045,
+          -0.12
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 254,
+      "a": [
+        108,
+        0
+      ],
+      "b": [
+        107,
+        0
+      ],
+      "path": [
+        [
+          0.045,
+          -0.12
+        ],
+        [
+          0.015,
+          -0.15
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    },
+    {
+      "id": 255,
+      "a": [
+        107,
+        1
+      ],
+      "b": [
+        108,
+        2
+      ],
+      "path": [
+        [
+          0.105,
+          -0.15
+        ],
+        [
+          0.075,
+          -0.12
+        ]
+      ],
+      "cross_section_mm2": 1.0
+    }
+  ],
+  "name": "MOSFET i stycznik",
+  "explanation": "Spaw zasila stycznik, a jego cewkę włącza MOSFET. Bramkę ładuje przez diodę kawałek stali: dopóki kawałki się nie stykają, jest na nim pełne napięcie i stycznik trzyma się sam. Po zetknięciu napięcie znika, kondensator 470 µF trzyma bramkę przez czas spawania, a rezystor rozładowuje ją w ułamku sekundy, więc stycznik puszcza i zwarcie nie trwa."
+}

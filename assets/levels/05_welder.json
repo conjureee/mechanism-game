@@ -1,0 +1,114 @@
+{
+  "id": "05_welder",
+  "name": "Spawarka",
+  "description": "Zespawaj dwa kawałki stali. Prawy dojeżdża do lewego, a styk (0,02 Ω) grzeje się prądem. Gdy przez 50 ms ma co najmniej 1500 °C, kawałki się zlewają, a opór spada do 0,001 Ω. Przez 10 s po spawie nic nie może się uszkodzić ani przegrzać. Do dyspozycji: akumulator 6–12 V i przewody najwyżej 1 mm². Poziom sprawdzi też szybki i wolny dojazd oraz większą odległość.",
+  "ambient_c": 20.0,
+  "bounds": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "half": [
+      0.3,
+      0.2
+    ]
+  },
+  "terrain": [],
+  "fixed_parts": [
+    {
+      "id": 1,
+      "type": "weld_pieces",
+      "pos": [
+        0.0,
+        0.08
+      ],
+      "rotation": 0,
+      "params": {
+        "gap": 0.02,
+        "speed": 0.02
+      }
+    }
+  ],
+  "inventory": {
+    "battery": 1,
+    "cell_aa": 4,
+    "capacitor": 4,
+    "resistor": 2,
+    "fuse": 2,
+    "relay": 1,
+    "contactor_12v": 1,
+    "diode_1n4007": 1,
+    "nmos_irlz44": 1
+  },
+  "param_limits": {
+    "battery.voltage": [
+      6.0,
+      12.0
+    ],
+    "battery.capacity": [
+      0.3,
+      0.3
+    ]
+  },
+  "wire_budget_m": 3.0,
+  "max_wire_section_mm2": 1.0,
+  "goal": {
+    "body_part_id": 0,
+    "zone": {
+      "center": [
+        0.0,
+        0.08
+      ],
+      "half": [
+        0.01,
+        0.01
+      ]
+    },
+    "hold_s": 0.0,
+    "lights": [],
+    "weld": {
+      "part_id": 1,
+      "after_s": 10.0
+    },
+    "no_damage": true,
+    "no_damage_allow_fuses": true
+  },
+  "time_limit_s": 13.0,
+  "medals": {
+    "time_s": 11.1,
+    "energy_j": 200.0,
+    "cost_zl": 42.0
+  },
+  "variants": [
+    {
+      "name": "szybki dojazd",
+      "params": {
+        "1": {
+          "speed": 0.1
+        }
+      }
+    },
+    {
+      "name": "wolny dojazd",
+      "params": {
+        "1": {
+          "speed": 0.01
+        }
+      }
+    },
+    {
+      "name": "daleko",
+      "params": {
+        "1": {
+          "gap": 0.05,
+          "speed": 0.05
+        }
+      }
+    }
+  ],
+  "hints": [
+    "Do spawania trzeba ok. 30 A i więcej. Ogniwa AA tyle nie dadzą — akumulator tak.",
+    "Po spawie obwód jest zwarty i prąd rośnie jeszcze bardziej. Coś musi go wtedy przerwać: część, która się poświęci, albo układ, który sam wyłączy prąd po zetknięciu kawałków. Przepalony bezpiecznik się nie liczy jako uszkodzenie — po to jest.",
+    "Najprościej: akumulator 6 V, bezpiecznik 20 A i spaw w jednym obwodzie — bezpiecznik wytrzyma krótkie spawanie, a przepali się na zwarciu. Albo stycznik (styki 200 A) w szeregu ze spawem, a jego cewka zasilana z kawałka stali przez diodę: po zetknięciu napięcie na kawałku znika i stycznik puszcza. Zwykły przekaźnik znosi tylko 10 A, więc może sterować stycznikiem, ale nie spawem."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "01_pendulum",
+  "name": "Wahadło podwójne",
+  "description": "Dwa jednakowe wahadła podwójne z drewnianych belek na sworzniach, w grawitacji Księżyca (1,62 m/s²), żeby ruch dało się śledzić wzrokiem. Oba startują uniesione: górne ramię 60° nad poziomem, dolne 120°. Dolne ramię prawego jest wychylone o 0,001 rad (0,06°) bardziej niż lewego. Ruch jest w pełni zdeterminowany, a jednak ta niewidoczna różnica rośnie wykładniczo: to chaos. Łożyska sworzni mają lekkie tarcie (0,0025 N·m·s/rad), więc po około minucie wahadła opadają, zwisają w dół i tylko się kołyszą, coraz słabiej. Energia ruchu plus ciepło tarcia w łożyskach zostaje stała w granicach 1 % (64 podkroki fizyki), a ten sam start zawsze daje ten sam przebieg.",
+  "watch_for": "Starty różnią się o 0,001 rad, a po kilkunastu sekundach wahadła ruszają się zupełnie inaczej. Tarcie w łożyskach powoli zabiera energię, aż oba zwisają w dół.",
+  "ambient_c": 20.0,
+  "bounds": {
+    "center": [
+      3.0,
+      1.5
+    ],
+    "half": [
+      3.0,
+      1.5
+    ]
+  },
+  "terrain": [
+    {
+      "center": [
+        3.0,
+        0.025
+      ],
+      "half": [
+        3.0,
+        0.025
+      ],
+      "angle_deg": 0.0,
+      "material": "concrete"
+    },
+    {
+      "center": [
+        3.0,
+        2.95
+      ],
+      "half": [
+        3.0,
+        0.05
+      ],
+      "angle_deg": 0.0,
+      "material": "concrete"
+    }
+  ],
+  "fixed_parts": [],
+  "inventory": {},
+  "wire_budget_m": 0.0,
+  "goal": {
+    "body_part_id": 0,
+    "zone": {
+      "center": [
+        3.0,
+        1.5
+      ],
+      "half": [
+        0.1,
+        0.1
+      ]
+    },
+    "hold_s": 1.0
+  },
+  "time_limit_s": 600.0,
+  "sandbox": true,
+  "physics_substeps": 64,
+  "gravity": 1.62,
+  "pin_damping": 0.0025,
+  "engine_preview": true
+}
